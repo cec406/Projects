@@ -18,7 +18,7 @@ Services included Gitea, Pi-hole, Stirling PDF, and Homarr; security tools inclu
 
 ### [Local AI deployment](local-ai-deployment/) · Ollama, WSL, GPU inference
 
-Built a portable Arch WSL environment with local models and job-specific agents for low-bandwidth settings. Worked with Qwen, DeepSeek, Mistral, Dolphin, and Gemma models up to 24B parameters, selecting models based on available GPU VRAM. Also used Tailscale for remote access to on-site agents and inference.
+Built a portable Arch WSL environment with local models and job-specific agents for low-bandwidth settings. An Open WebUI container provided a Windows-browser interface while WSL ran in the background. Worked with Qwen, DeepSeek, Mistral, Dolphin, and Gemma models up to 24B parameters, selecting models based on available GPU VRAM. Also used Tailscale for remote access to on-site agents and inference.
 
 [Portable WSL runbook](local-ai-deployment/wsl-portability.md) · [Container lab and offline checks](local-ai-deployment/) — reference implementations, not the original distribution or private tools.
 

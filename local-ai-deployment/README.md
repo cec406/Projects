@@ -4,7 +4,7 @@
 
 ## Experience and scope
 
-I built and ran GPU-accelerated local LLMs and job-specific agents in an Arch Linux WSL environment. The agents could work from locally staged instructions, manuals, and reference material without relying on online search or a hosted model. I bundled Ollama, model files, and custom tools with the distribution so it could be transferred to another compatible Windows device rather than rebuilt or downloaded at each site. I selected models for available GPU VRAM and worked with models up to 24B parameters across the Qwen, DeepSeek, Mistral, Dolphin, and Gemma families. I also worked with containerized inference services and OpenCode configured for local models or OpenRouter.
+I built and ran GPU-accelerated local LLMs and job-specific agents in an Arch Linux WSL environment. I also ran Open WebUI in a container, giving users a browser interface on the Windows machine while WSL ran in the background. The agents could work from locally staged instructions, manuals, and reference material without relying on online search or a hosted model. I bundled Ollama, model files, and custom tools with the distribution so it could be transferred to another compatible Windows device rather than rebuilt or downloaded at each site. I selected models for available GPU VRAM and worked with models up to 24B parameters across the Qwen, DeepSeek, Mistral, Dolphin, and Gemma families. I also worked with containerized inference services and OpenCode configured for local models or OpenRouter.
 
 **This repository is a synthetic reference implementation, not the original WSL distribution or private tools.** The [WSL runbook](wsl-portability.md) describes a clean reproduction of the portability workflow; the container lab below illustrates local inference and agent configuration. The files demonstrate the design, not a measured performance result or proof of a particular hardware deployment.
 
@@ -22,12 +22,13 @@ The example manual is loaded from disk into the agent's prompt; it does not use 
 ## Deployment paths
 
 ```text
+Browser: Windows browser → Open WebUI container → local model API in WSL
 Local:   OpenCode → local Ollama API → GPU-backed inference (WSL or container host)
 Remote:  Authorized user → Tailscale → on-site agents and GPU-backed inference
 Cloud:   OpenCode → OpenRouter (separate workspace, explicitly selected)
 ```
 
-For the portable Windows workflow, start with the [WSL runbook](wsl-portability.md). For the container reference, follow the steps below. The remote-access section describes the Tailscale pattern; the Compose sample does not configure it.
+For the portable Windows workflow, start with the [WSL runbook](wsl-portability.md). Open WebUI describes the original browser-access pattern; the reference Compose sample below does not deploy it. The remote-access section describes the Tailscale pattern, which the sample also does not configure.
 
 ## Container lab: stage once, run without broadband
 
