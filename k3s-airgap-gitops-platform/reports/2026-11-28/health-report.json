@@ -1,0 +1,27 @@
+{
+  "release": "edge-airgap-demo-0.1.0 / zarf-1.0.1",
+  "status": "HEALTH_CHECK_PASSED",
+  "health": "checked",
+  "checks": [
+    {
+      "name": "target architecture",
+      "passed": true,
+      "detail": "Manifest: amd64; target: amd64."
+    },
+    {
+      "name": "zarf-init-amd64-v1.0.1.tar.zst",
+      "passed": true,
+      "detail": "SHA-256 matches: fc8320489a5f2b87799826e69c8165b99a6ba43fa04cef31d547593ecc0bf414."
+    },
+    {
+      "name": "zarf-package-edge-airgap-demo-amd64-0.1.0.tar.zst",
+      "passed": true,
+      "detail": "SHA-256 matches: cea62f85f2297ebdc32ff12994ed8e80d8786070dc92305455b3f05edebcaa6b."
+    },
+    {
+      "name": "HTTP health",
+      "passed": true,
+      "detail": "Local endpoint returned HTTP 200."
+    }
+  ]
+}

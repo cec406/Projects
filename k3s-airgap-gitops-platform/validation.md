@@ -1,6 +1,6 @@
 # Disconnected K3s workload: validation notes
 
-I previously deployed this sample workload successfully in a disconnected K3s lab. I don’t have terminal output from that run attached here. The checks below document how to reproduce and capture the result; the expected results are not a transcript.
+I previously deployed this sample workload successfully in a disconnected K3s lab; no terminal output from that earlier run is attached. A later [disposable VM validation on 2026-11-28](reports/2026-11-28/) independently captured the archive checks, rollout, local registry image, and HTTP check. The steps below describe how to reproduce a run.
 
 **Scope:** The `airgap-web` Zarf package only. This does not validate the separate Flux platform or its offline mirrors.
 
