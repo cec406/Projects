@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!hub.py
+!edge.py
+!simulate.py
+!static/
+!static/index.html
+!static/app.js

@@ -1,0 +1,35 @@
+name: Field Relay tests
+
+on:
+  push:
+    paths:
+      - 'field-relay/**'
+      - '.github/workflows/field-relay.yml'
+  pull_request:
+    paths:
+      - 'field-relay/**'
+      - '.github/workflows/field-relay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: field-relay
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run hub and edge regression tests
+        run: python3 -m unittest discover -v
+      - name: Exercise synthetic outage and lost acknowledgement
+        run: python3 rehearsal.py
+      - name: Check browser JavaScript and run UI fixtures
+        run: |
+          node --check static/app.js
+          node --test static/test_ui.js
+      - name: Build container
+        run: docker build --tag field-relay:ci .

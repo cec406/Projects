@@ -26,6 +26,7 @@ The workplace documentation leaves out private configurations, credentials, and 
 
 ## Supporting work
 
+- **[Field Relay](field-relay/)** — a synthetic store-and-forward telemetry prototype: three local durable queues hold observations when delivery stops, then flush with idempotent event-ID deduplication. Verified with 55 Python tests, 8 browser fixtures, and a local outage/replay rehearsal; no physical hardware, SATCOM, or real links are connected. See the [architecture](field-relay/docs/architecture.md) and [security notes](field-relay/docs/security.md).
 - **[Superlab](superlab/)** — a private K3s lab with a service health console. Restored scheduling after a blocked maintenance drain, verified four HTTP checks, and installed the console from a local Zarf archive. See the [incident notes](superlab/docs/incident-kured-drain.md) and [deployment evidence](superlab/docs/supply-chain.md).
 - **[Versioned container delivery](container-delivery/)** — a reference [pipeline](container-delivery/release.yml) builds and tags an image, runs a Trivy scan, and checks the HTTP response. It is not an active deployment workflow.
 - **[Python and SQLite shop reference](shop-operations/)** — balanced ledger entries and repeat-safe event processing. A separate Python example, not the GrizzWorks backend.

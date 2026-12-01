@@ -1,0 +1,11 @@
+# Local runtime state and secrets
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.token
+token
+.env
+__pycache__/
+*.py[cod]
+reports/local/
