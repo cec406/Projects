@@ -1,0 +1,23 @@
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: superlab-console
+  description: Operator console for a Zarf-initialized cluster
+  version: 0.3.0
+  architecture: amd64
+
+components:
+  - name: superlab-console
+    description: Console, service, empty configuration and network policy
+    manifests:
+      - name: superlab-k8s
+        namespace: superlab
+        # Prepare the restricted namespace separately before deployment.
+        files:
+          - ../k8s/configmap.yaml
+          - ../k8s/deployment.yaml
+          - ../k8s/service.yaml
+          - ../k8s/networkpolicy.yaml
+    images:
+      - name: docker.io/library/superlab-console:0.3.0
+        source: daemon

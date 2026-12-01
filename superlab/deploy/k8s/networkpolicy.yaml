@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: superlab-console-policy
+  namespace: superlab
+  labels:
+    app.kubernetes.io/name: superlab-console
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: superlab-console
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Select both the namespace and the scraper workload. Port-forward access
+    # is governed separately by Kubernetes RBAC.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 8080
+  # The shipped config has no probes. Add separate, narrow DNS/target
+  # allow rules alongside the site-specific config, not open HTTP egress.
+  egress: []

@@ -1,0 +1,4 @@
+# Local operator configuration should not be committed.
+config.json
+__pycache__/
+*.py[cod]

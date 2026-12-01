@@ -34,6 +34,12 @@ Practice Git and CI/CD without touching a live repository or runner. The browser
 
 [Try the live simulator](https://grizzlyse.com/gitcicd/) · [Git engine](gitcicd-hero/js/git.js) · [CI engine](gitcicd-hero/js/ci.js) · [Self-test](gitcicd-hero/tools/selftest.js)
 
+### [Superlab](superlab/) · FDE & DevSecOps platform engineering (in progress)
+
+Built an independent operator console for a single-node K3s lab, diagnosed a blocked Kured maintenance drain, and restored scheduling without deleting persistent data. Verified four HTTP checks after recovery, installed the console from a local Zarf archive using the cluster's internal registry, and confirmed a Prometheus scrape. A clean, isolated offline deployment remains untested.
+
+[Architecture](superlab/docs/architecture.md) · [Kured incident analysis](superlab/docs/incident-kured-drain.md) · [Supply chain & Zarf](superlab/docs/supply-chain.md) · [Security model](superlab/docs/security.md)
+
 ### [Disconnected Kubernetes delivery](k3s-airgap-gitops-platform/) · K3s, Zarf, Flux
 
 A lab for delivering a sample workload without pulling from a public registry at the target site. The offline workload and the GitOps platform are separate examples; a fully disconnected platform requires additional mirroring.
