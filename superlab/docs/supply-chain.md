@@ -21,7 +21,7 @@ Because the Superlab operator console uses only the Python standard library, any
 
 ## Reproduce the local-archive check
 
-From the repository root on an amd64 build host with Docker and Zarf:
+From the `superlab` directory on an amd64 build host with Docker and Zarf:
 
 ```sh
 python3 -m unittest discover -v
@@ -49,5 +49,6 @@ From another terminal, check `http://127.0.0.1:8080/healthz`, `/api/status` (emp
 
 - The local archive was installed in a connected cluster. A fully isolated install with staged prerequisites and external connectivity disabled has not been qualified.
 - The release is unsigned; a controlled signing and verification process is still needed.
-- The source and sanitized runbooks are public; the live lab remains private. The first GitHub Actions run failed before executing checks because the Trivy action reference used a nonexistent tag. The corrected, pinned workflow must be rerun after publication; the local test and scan results above are separate evidence.
+- The source and sanitized runbooks are public; the live lab remains private. The [December 1](https://github.com/cec406/Projects/actions/runs/46720060714) and [December 2](https://github.com/cec406/Projects/actions/runs/46786454614) GitHub Actions runs failed during job setup before executing checks. The December 2 error was `Unable to resolve action aquasecurity/setup-trivy@v0.2.1, unable to find version v0.2.1`: the old SHA-pinned Trivy action referenced that removed nested tag. The local workflow now pins Trivy action v0.36.0 by full commit SHA; it pins setup-trivy v0.2.6 by SHA internally. Trivy v0.70.0 is selected explicitly and action caching is disabled. This addresses the observed missing reference but has **not** been rerun on GitHub; the local test and scan results above are separate evidence.
+- The Trivy action and setup pins were checked against the [upstream action release](https://github.com/aquasecurity/trivy-action/releases/tag/v0.36.0), its [nested setup action](https://github.com/aquasecurity/setup-trivy/blob/3fb12ec12f41e471780db15c232d5dd185dcb514/action.yaml), and the [March 2026 supply-chain advisory](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23). The inactive [container-delivery template](../../container-delivery/release.yml) used the removed `0.33.1` tag; its restored source pins setup-trivy v0.2.4 by SHA, but the action version is affected by a separate [input-injection advisory](https://github.com/aquasecurity/trivy-action/security/advisories/GHSA-9p44-j4g5-cfx5). The template now uses the same action and binary versions. The installer checks downloaded archives against upstream checksums; these workflow steps do not independently verify artifact signatures. Vulnerability databases and base images remain external, changing inputs.
 - The scan is point-in-time evidence, not a security guarantee. Maintain a regular rebuild and rescan cadence.

@@ -167,7 +167,7 @@ The fingerprint is a SHA-256 integrity/idempotency mechanism, **not** a signatur
 
 The test suite covers normalization and validation; durable create/reopen/resolve replay; same-ID retries before and after resolution; conflicts; malformed and truncated logs; deterministic filtering and pagination; repeatable samples; CLI workflows and atomic export; dashboard/API responses; request limits and error contracts; concurrent store access; and concurrent HTTP creates/reads.
 
-From the repository root:
+From the `field-journal` directory:
 
 ```sh
 gofmt -w cmd internal

@@ -38,4 +38,4 @@ From an authorized Tailnet client, open `http://<TAILSCALE_ADDRESS>:18080/` (das
 
 ## Scope and honest limitations
 
-This is a single-node lab, not a highly available production cluster. Keep the unauthenticated console off public and untrusted networks. Trivy results are point-in-time observations, the Zarf package is unsigned, and an isolated air-gap install and full backup restores have not been tested. The Superlab portfolio updates have not been published, and the GitHub Actions workflow (`.github/workflows/superlab.yml`) has not run on GitHub. Real endpoint configuration stays on the server.
+This is a single-node lab, not a highly available production cluster. Keep the unauthenticated console off public and untrusted networks. Trivy results are point-in-time observations, the Zarf package is unsigned, and an isolated air-gap install and full backup restores have not been tested. As of 2026-12-02, the [GitHub Actions workflow](../.github/workflows/superlab.yml) has no successful GitHub run recorded; see the [run history](docs/supply-chain.md#boundaries-and-remaining-work). Real endpoint configuration stays on the server.

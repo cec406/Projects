@@ -1,6 +1,6 @@
 # Portable GPU-accelerated AI workspace on Arch WSL
 
-The original workflow used an Arch Linux WSL environment with Ollama, local models, and custom agents and tools for specific jobs. An Open WebUI container provided a browser interface on Windows while WSL ran in the background. The handoff was the working environment itself: package it once, transfer it, and import it on another compatible Windows device.
+The original workflow used an Arch Linux WSL environment with Ollama, local models, and custom agents and tools for specific jobs. Open WebUI ran in a Docker container, providing a browser interface while WSL ran in the background, and dashboards showed CPU and GPU usage. The WSL environment was packaged for transfer and reinstallation on another compatible Windows device; host drivers and container resources outside the export may require separate staging.
 
 This is a runbook for a clean reference reproduction using synthetic input, **not the original image or private tools**. It describes what to stage and verify; this repository does not include a WSL distribution, model weights, or a recorded hardware validation. For the separate container lab and project overview, see the [README](README.md).
 

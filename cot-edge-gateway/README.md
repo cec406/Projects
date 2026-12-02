@@ -1,6 +1,6 @@
 # CoT Edge Gateway
 
-**A synthetic defensive/integration lab for disconnected edge telemetry.** CoT Edge Gateway accepts a deliberately limited Cursor-on-Target (CoT) XML event/point subset over TCP or UDP, normalizes it, journals it locally, and forwards JSON to a configurable HTTP upstream when connectivity returns. A REST API, real protobuf/gRPC API, and embedded dashboard expose queue and event state. The demo inputs, coordinates, and upstream are synthetic. This is not a weapon system, a customer integration, an ATAK plugin, or a certified ATAK, Lattice, or Palantir product. No vendor affiliation or interoperability certification is implied.
+**A synthetic defensive/integration lab for disconnected edge telemetry.** CoT Edge Gateway accepts a deliberately limited Cursor-on-Target (CoT) XML event/point subset over TCP or UDP, normalizes it, journals it locally, and forwards JSON to a configurable HTTP upstream when connectivity returns. A REST API, real protobuf/gRPC API, and embedded dashboard expose queue and event state. The demo inputs, coordinates, and upstream are synthetic. This is not a weapon system, a customer integration, or an ATAK plugin. No vendor affiliation or interoperability certification is implied.
 
 The engineering problem: an edge integration should remain observable and preserve bounded work when its upstream is offline. This project demonstrates transport framing, input validation, durable state transitions, operational diagnostics, recovery, and tradeoffs—not operational deployment readiness.
 
@@ -16,7 +16,7 @@ Synthetic CoT client -- TCP stream / UDP datagram --> parser + validator
 
 ## Quick start
 
-Requires Go 1.23 or newer. From the repository root, use three terminals:
+Requires Go 1.23 or newer. From the `cot-edge-gateway` directory, use three terminals:
 
 ```sh
 go run ./cmd/cot-gateway mock-upstream
@@ -69,7 +69,7 @@ Counters are process-local and reset after restart; queue gauges reflect replaye
 
 ## Security and scope
 
-This is a local, synthetic integration demonstration. There is no TLS, authentication, authorization, secrets management, multi-process journal lock, audit trail, schema registry, or untrusted-network hardening. The upstream URL and peer data must be trusted. Do not expose the dashboard, drain endpoint, or ingest ports to a public network. No claims are made about ATAK, Lattice, Palantir, or any customer system's certification or product integration.
+This is a local, synthetic integration demonstration. There is no TLS, authentication, authorization, secrets management, multi-process journal lock, audit trail, schema registry, or untrusted-network hardening. The upstream URL and peer data must be trusted. Do not expose the dashboard, drain endpoint, or ingest ports to a public network. No claims are made about ATAK interoperability, certification, or integration with any customer system.
 
 ## Reproducibility and checks
 

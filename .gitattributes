@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Checksummed text fixtures must retain their LF bytes on every checkout.
+edge-readiness/fixtures/**/*.fixture text eol=lf

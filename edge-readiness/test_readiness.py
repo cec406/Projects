@@ -59,7 +59,12 @@ class ReadinessTests(TestCase):
     def test_symlink_outside_staging_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "airgap-web.fixture").symlink_to(FIXTURES / "staged" / "airgap-web.fixture")
+            try:
+                (root / "airgap-web.fixture").symlink_to(FIXTURES / "staged" / "airgap-web.fixture")
+            except OSError as error:
+                if sys.platform == "win32" and (isinstance(error, PermissionError) or getattr(error, "winerror", None) == 1314):
+                    self.skipTest("Windows permission to create symlinks is unavailable")
+                raise
             report = inspect(self.manifest, root, "amd64")
         self.assertIn("outside staging directory", report["checks"][1]["detail"])
 

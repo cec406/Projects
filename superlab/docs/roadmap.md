@@ -7,4 +7,4 @@ The private host console, scheduling recovery, and a connected-cluster Zarf inst
 3. **Resilience:** Copy validated backups off-host, take a coordinated Gitea database/files backup, and perform and time isolated restores.
 4. **Security:** Review reachability and authorization for shared access, and establish a rescan, update and signing cadence.
 5. **Observability:** Build on the verified empty-config Prometheus scrape, add authenticated workflow checks and test alert delivery. Four successful HTTP probes are not workflow verification.
-6. **Delivery:** Exercise the bundle in a fully isolated environment and run the CI workflow after publication and review.
+6. **Delivery:** Exercise the bundle in a fully isolated environment; review the Trivy action update and rerun the workflow on GitHub after publication.

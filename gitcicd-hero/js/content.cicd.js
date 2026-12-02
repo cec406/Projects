@@ -493,7 +493,7 @@
         lesson: {
           hook: 'A scan that runs on every push turns security from a quarterly audit into a continuous habit.',
           blocks: [
-            ['yaml', '- uses: github/codeql-action/init@v3\n  with:\n    languages: javascript\n- uses: github/codeql-action/analyze@v3\n\n- uses: aquasecurity/trivy-action@0.24.0\n  with:\n    scan-type: fs'],
+            ['yaml', '- uses: github/codeql-action/init@v3\n  with:\n    languages: javascript\n- uses: github/codeql-action/analyze@v3\n\n- uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25\n  with:\n    scan-type: fs'],
             ['p', 'CodeQL does semantic static analysis; Trivy scans dependencies and container images for known CVEs. Both drop findings into the pull request.'],
             ['note', 'Start by making scans report (not block). Once you have a clean baseline, gate merges on new high-severity findings.']
           ]
@@ -509,7 +509,7 @@
             { t: 'A vulnerability scan (Trivy) is present', fn: function (w) { return uses(w, /trivy/); } },
             { t: 'Pipeline passes', fn: function (w, run) { return run && run.ok; } }
           ],
-          hint: 'Add `- uses: github/codeql-action/init@v3` with an `analyze` step and `- uses: aquasecurity/trivy-action@0.24.0`.'
+          hint: 'Add `- uses: github/codeql-action/init@v3` with an `analyze` step and `- uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25`.'
         }
       },
       {
