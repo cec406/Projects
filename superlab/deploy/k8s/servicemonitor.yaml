@@ -1,0 +1,22 @@
+# Optional Prometheus Operator ServiceMonitor. Apply only when the
+# monitoring.coreos.com/v1 ServiceMonitor CRD is installed in the cluster.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: superlab-console
+  namespace: superlab
+  labels:
+    app.kubernetes.io/name: superlab-console
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: superlab-console
+  namespaceSelector:
+    matchNames:
+      - superlab
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scrapeTimeout: 10s

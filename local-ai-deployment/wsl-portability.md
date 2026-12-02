@@ -1,6 +1,6 @@
 # Portable GPU-accelerated AI workspace on Arch WSL
 
-The original workflow used an Arch Linux WSL environment with Ollama, local models, and custom agents and tools for specific jobs. The handoff was the working environment itself: package it once, transfer it, and import it on another compatible Windows device.
+The original workflow used an Arch Linux WSL environment with Ollama, local models, and custom agents and tools for specific jobs. An Open WebUI container provided a browser interface on Windows while WSL ran in the background. The handoff was the working environment itself: package it once, transfer it, and import it on another compatible Windows device.
 
 This is a runbook for a clean reference reproduction using synthetic input, **not the original image or private tools**. It describes what to stage and verify; this repository does not include a WSL distribution, model weights, or a recorded hardware validation. For the separate container lab and project overview, see the [README](README.md).
 
@@ -35,4 +35,8 @@ The WSL export is a tar archive; compress it separately for transfer if useful, 
 3. In a clean workspace inside WSL, copy the [local profile](config/local.json) to `opencode.json` and place [the manual](config/manual-guide.md) beside it. If using a different model, update the profile's model selection and catalog entry to match. Launch OpenCode and run the synthetic shift-handoff task from the [project README](README.md). Verify the assistant uses the local endpoint and preserves the supplied facts.
 4. Restart the imported distro and repeat the checks. Record what had to be configured on the Windows host versus what was restored from the bundle.
 
-The portable WSL route does not require Docker. The separate container route is useful when the installation target already runs containerized services. Neither route needs OpenRouter for local inference.
+## Optional browser interface
+
+The original setup used an Open WebUI container to give users a Windows-browser interface to the local models. The reference files in this repository do not deploy that container. To reproduce the browser path, stage a compatible container runtime, image, and any required configuration and data; verify Windows-to-WSL connectivity and model access on the destination. A WSL export may not include container images or volumes stored outside the exported distribution, so verify and transfer those separately where needed. Test access and startup after import, and protect the interface and local model API from unintended network exposure.
+
+The basic Ollama/OpenCode WSL route does not require Docker; the optional containerized browser interface requires a compatible container runtime. Neither route needs OpenRouter for local inference.
