@@ -49,5 +49,5 @@ From another terminal, check `http://127.0.0.1:8080/healthz`, `/api/status` (emp
 
 - The local archive was installed in a connected cluster. A fully isolated install with staged prerequisites and external connectivity disabled has not been qualified.
 - The release is unsigned; a controlled signing and verification process is still needed.
-- The public repositories are unpublished. `.github/workflows/superlab.yml` has not run on GitHub Actions.
+- The source and sanitized runbooks are public; the live lab remains private. The first GitHub Actions run failed before executing checks because the Trivy action reference used a nonexistent tag. The corrected, pinned workflow must be rerun after publication; the local test and scan results above are separate evidence.
 - The scan is point-in-time evidence, not a security guarantee. Maintain a regular rebuild and rescan cadence.

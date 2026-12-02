@@ -1,0 +1,25 @@
+{
+  "schema": "site-survey/v1",
+  "redacted": true,
+  "outcome": "warning",
+  "results": [
+    {
+      "id": "service",
+      "name": "Synthetic service",
+      "required": true,
+      "type": "http",
+      "timeout": "2s",
+      "status": "pass",
+      "detail": "HTTP returned status 200."
+    },
+    {
+      "id": "fallback",
+      "name": "Synthetic optional dependency",
+      "required": false,
+      "type": "http",
+      "timeout": "2s",
+      "status": "fail",
+      "detail": "HTTP returned status 503; inspect the service (redirects are not followed)."
+    }
+  ]
+}

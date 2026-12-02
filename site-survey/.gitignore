@@ -1,0 +1,10 @@
+# Local builds and generated field reports
+/site-survey
+/survey-fixture
+/survey-report.html
+*.test
+coverage.*
+
+# Editor and OS files
+.DS_Store
+*.swp

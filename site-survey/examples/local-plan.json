@@ -1,0 +1,6 @@
+{
+  "checks": [
+    {"id":"service", "name":"Synthetic service", "required":true, "type":"http", "url":"http://127.0.0.1:18080/ok", "timeout":"2s"},
+    {"id":"fallback", "name":"Synthetic optional dependency", "required":false, "type":"http", "url":"http://127.0.0.1:18080/fail", "timeout":"2s"}
+  ]
+}
