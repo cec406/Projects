@@ -1,14 +1,14 @@
 # Caleb E. Clark | Forward-deployed engineering
 
-I build and integrate software around how operators work, then deploy it on the infrastructure they have. My work spans TAK and workplace systems integration, disconnected edge delivery, operator-facing applications, and training. Public Go, C++, and gRPC labs explore CoT integration and UAS telemetry using synthetic data.
+I build, secure, and troubleshoot systems for the people who use them. This collection includes private AI, workplace infrastructure, software for field teams, and hands-on training. Some projects are workplace experience; others are labs or simulations, clearly identified below.
 
-**[Live engineering portfolio](https://grizzlyse.com/portfolio/) · [15-minute FDE review](FDE-WALKTHROUGH.md) · [Project catalog](https://grizzlyse.com/projects/) · [Engineering Lab](https://grizzlyse.com/lab.html) · [LinkedIn](https://www.linkedin.com/in/caleb-clark-4a638b28b/)**
+**[Engineering portfolio](https://grizzlyse.com/portfolio/) · [Project catalog](https://grizzlyse.com/projects/) · [Engineering Lab](https://grizzlyse.com/lab.html) · [LinkedIn](https://www.linkedin.com/in/caleb-clark-4a638b28b/)**
 
-## Start here
+## Featured work
 
-**Reviewing for a forward-deployed role?** Start with the workplace TAK and VPN capability map and the disconnected K3s validation. Then inspect the synthetic Go CoT/gRPC integration lab and C++ MAVLink telemetry replay. The remaining samples show operator software, data migration, and release handoff.
+Explore a working demo, a project overview, or the code behind it. The links in each row provide more detail about what was built and tested.
 
-| What to evaluate | Work sample | What to inspect |
+| Focus | Project | Explore |
 | --- | --- | --- |
 | Workplace infrastructure and security | **Ubuntu services and remote access** · Built an Ubuntu Server environment for TAK and self-hosted tools, managed containerized services with Dockge, and used Wazuh and CrowdSec. The environment also included Nessus, Trivy, and Prometheus/Grafana dashboards. Tailscale with MagicDNS and an MFA-protected Cloudflare Tunnel offered separate remote-access paths. | [Capability map](infrastructure-project/architecture.md) · [Sample operations checks](infrastructure-project/operations.md) · [Independent VPN field notes](https://grizzlyse.com/lab.html#vpn) |
 | Kubernetes under connectivity constraints | **Disconnected K3s delivery** · I deployed the sample web workload in a disconnected lab. Its Zarf package bundles the image and manifests. The separate Flux/Kustomize example shows persistent services and network policy; it still needs mirrors to run fully offline. | [Validation notes](k3s-airgap-gitops-platform/validation.md) · [Runbook](k3s-airgap-gitops-platform/) · [Zarf package](k3s-airgap-gitops-platform/zarf-packages/airgap-web/zarf.yaml) · [Flux manifests](k3s-airgap-gitops-platform/clusters/edge-node/) |
@@ -18,7 +18,7 @@ I build and integrate software around how operators work, then deploy it on the 
 | Operator-facing software | **GrizzWorks** · Browser demo + self-hosted app. A work order flows through jobs, stock, quotes, and invoicing. The shared JavaScript engine posts balanced entries and corrects posted invoices with reversals. | [Try the seeded work-order board](https://grizzlyse.com/dashboard/?demo=1#/workorders) · [Wall display](https://grizzlyse.com/dashboard/display.html) · [Engine](grizzworks-engine/shared/erp.js) · [Tests](grizzworks-engine/tests/erp.test.js) · [Full Node app](https://github.com/cec406/applications/tree/main/dashboard) |
 | JavaScript and Node.js delivery | **Release Board** · Evidence-backed deployment checks, an audit trail, optimistic concurrency, and live updates. The browser demo uses local fictional data; the self-hosted Node server persists shared state without external dependencies. | [Try the board](https://grizzlyse.com/release-board/?demo=1) · [Server and client](release-board/) · [Tests](release-board/tests/) |
 | Go and C++ offline tools | **Field Journal and Stock Reconcile** · A local-first Go operations journal with a CLI, REST API, and embedded dashboard, plus a C++20 inventory reconciliation CLI with strict CSV validation and deterministic reports. | [Go journal](field-journal/) · [C++ reconciler](stock-reconcile/) · [Portfolio notes](https://grizzlyse.com/portfolio/#systems-tools) |
-| Local AI and handoff | **Portable GPU inference** · Built an Arch WSL environment with Ollama, local models up to 24B parameters, task-specific agents, and an Open WebUI browser interface. Also used Tailscale to reach on-site inference. Public artifacts are synthetic examples, not the original distribution. | [WSL portability runbook](local-ai-deployment/wsl-portability.md) · [Container reference and offline checks](local-ai-deployment/) |
+| Local AI | **Portable AI workspace** · Built a local AI environment with job-specific tools and a browser interface for compatible Windows computers. A private connection can provide remote access to the on-site system. The public reference is not the original environment. | [WSL portability runbook](local-ai-deployment/wsl-portability.md) · [Container reference and offline checks](local-ai-deployment/) |
 | Operator and developer enablement | **Grizzly Range and GitCI/CD Hero** · Five independent browser training apps, a shared progress view, and 12 graded work orders. GitCI/CD Hero includes 8 tracks and 46 chapters using simulated Git and CI engines. | [Range desktop](https://grizzlyse.com/range/) · [Range design notes](https://grizzlyse.com/portfolio/#range) · [Git engine](gitcicd-hero/js/git.js) · [CI engine](gitcicd-hero/js/ci.js) · [Self-test](gitcicd-hero/tools/selftest.js) |
 
 The workplace documentation leaves out private configurations, credentials, and data. The [illustrative Compose file](infrastructure-project/compose.yaml) is a separate local example, not a workplace export. The GrizzWorks extract in this repository contains the shared engine, not the full application. Use sample data in public demos.
@@ -63,6 +63,4 @@ The workplace documentation leaves out private configurations, credentials, and 
 | **[applications](https://github.com/cec406/applications)** | Deployable GrizzWorks and Shop Ops source, tests, and packaging. |
 | **[Python-applications](https://github.com/cec406/Python-applications)** | Tkinter utilities, Pygame, and console projects. |
 
-For the account landing page, use the canonical [GitHub profile README draft](GITHUB-PROFILE.md). It only becomes the profile README after it is copied to the root of `cec406/cec406`; editing this repository does not change the account profile.
-
-**Recruiting:** [Email Caleb](mailto:info@grizzlyse.com?subject=Recruiting%20inquiry%20for%20Caleb%20Clark) · [LinkedIn](https://www.linkedin.com/in/caleb-clark-4a638b28b/) · [GitHub profile](https://github.com/cec406)
+**Contact:** [Email Caleb](mailto:cclark@grizzlyse.com?subject=Engineering%20inquiry%20for%20Caleb%20Clark) · [LinkedIn](https://www.linkedin.com/in/caleb-clark-4a638b28b/) · [GitHub profile](https://github.com/cec406)

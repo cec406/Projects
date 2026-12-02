@@ -2,7 +2,7 @@
 
 I build software around how operators work and deploy it on the hardware and networks they already have. I’m interested in customer-facing engineering roles where I can own a system through rollout and handoff.
 
-**[Engineering portfolio](https://grizzlyse.com/portfolio/) · [Project evidence](https://github.com/cec406/Projects) · [LinkedIn](https://www.linkedin.com/in/caleb-clark-4a638b28b/) · [Email me](mailto:info@grizzlyse.com?subject=Engineering%20role%20for%20Caleb%20Clark)**
+**[Engineering portfolio](https://grizzlyse.com/portfolio/) · [Project evidence](https://github.com/cec406/Projects) · [LinkedIn](https://www.linkedin.com/in/caleb-clark-4a638b28b/) · [Email me](mailto:cclark@grizzlyse.com?subject=Engineering%20role%20for%20Caleb%20Clark)**
 
 - **Deploy and integrate:** See the [workplace TAK and VPN deployment](https://github.com/cec406/Projects/tree/main/infrastructure-project), [disconnected K3s workload lab](https://github.com/cec406/Projects/tree/main/k3s-airgap-gitops-platform), and [Python release readiness kit](https://github.com/cec406/Projects/tree/main/edge-readiness).
 - **Edge systems in Go and C++:** Inspect the [Go Site Survey](https://github.com/cec406/Projects/tree/main/site-survey) for authorized dependency checks, the synthetic [Go CoT Edge Gateway](https://github.com/cec406/Projects/tree/main/cot-edge-gateway) (REST, gRPC, store-and-forward), and the synthetic [C++20 MAVLink Telemetry Replay](https://github.com/cec406/Projects/tree/main/mavlink-replay). Additional tools include the [Go Field Journal](https://github.com/cec406/Projects/tree/main/field-journal) and [C++ Stock Reconcile CLI](https://github.com/cec406/Projects/tree/main/stock-reconcile).
