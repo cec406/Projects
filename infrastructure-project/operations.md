@@ -38,6 +38,8 @@ The loopback bindings do not protect the applications from other users or proces
 - Record host and container versions, image digests, owners, access paths, and storage locations. Use a maintenance window and a tested rollback plan for changes.
 - Check `docker compose ps` and `docker compose logs --tail=100` for startup errors. HTTP responses alone do not establish authentication, data protection, or application health.
 - On a shared installation, test access with both authorized and unauthorized identities and devices. Check VPN policy and host firewall rules separately; DNS resolution is not authorization.
+- When using a separate MFA-protected tunnel as an alternative access path, test the permitted applications and identities, MFA prompts, revocation, and recovery separately. Document shared internet dependencies; do not assume automatic failover.
+- Review Prometheus targets and Grafana dashboards for the services intentionally monitored. Confirm alert delivery and coverage separately rather than assuming a dashboard proves either.
 - For TAK, verify the approved server configuration and certificate lifecycle with its administrator; test representative ATAK/WinTAK clients. The example does not deploy or configure TAK.
 - Scan authorized targets only. Review findings, remediate, and verify; the presence of Trivy, Wazuh, Nessus, or CrowdSec alone does not guarantee security. CrowdSec needs a correctly configured enforcement component to block traffic.
 
