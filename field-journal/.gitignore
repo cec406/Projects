@@ -1,0 +1,14 @@
+# Runtime journals and exports
+*.jsonl
+handoff.json
+
+# Local build and test output
+/fieldjournal
+/field-journal
+*.test
+*.out
+coverage.*
+
+# Editor/OS noise
+.DS_Store
+*.swp

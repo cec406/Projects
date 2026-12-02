@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package cotedge.v1;
+
+option go_package = "github.com/cec406/Projects/cot-edge-gateway/internal/gen/cotedge/v1;cotedgev1";
+
+import "google/protobuf/timestamp.proto";
+
+// Gateway exposes retained synthetic events and operational health. It is a
+// lab API, not a claim of compatibility with any vendor product API.
+service Gateway {
+  rpc ListEvents(ListEventsRequest) returns (ListEventsResponse);
+  rpc GetEvent(GetEventRequest) returns (GetEventResponse);
+  rpc WatchEvents(WatchEventsRequest) returns (stream Event);
+  rpc GetHealth(GetHealthRequest) returns (GetHealthResponse);
+}
+
+message ListEventsRequest {
+  uint32 limit = 1;
+  string state = 2; // empty, pending, or delivered
+  string uid = 3;
+}
+
+message ListEventsResponse { repeated Event events = 1; }
+message GetEventRequest { string id = 1; }
+message GetEventResponse { Event event = 1; }
+message WatchEventsRequest {
+  bool include_recent = 1;
+  uint32 recent_limit = 2;
+}
+message GetHealthRequest {}
+
+message Source {
+  string protocol = 1;
+  string peer = 2;
+}
+
+message Event {
+  string id = 1;
+  string uid = 2;
+  string type = 3;
+  google.protobuf.Timestamp time = 4;
+  google.protobuf.Timestamp start = 5;
+  google.protobuf.Timestamp stale = 6;
+  double latitude = 7;
+  double longitude = 8;
+  double hae = 9;
+  google.protobuf.Timestamp received_at = 10;
+  Source source = 11;
+  string state = 12;
+}
+
+message QueueHealth {
+  int32 pending = 1;
+  int32 pending_capacity = 2;
+  int32 recent = 3;
+  int32 recent_capacity = 4;
+  uint64 accepted_total = 5;
+  uint64 duplicate_total = 6;
+  uint64 conflict_total = 7;
+  uint64 dropped_full_total = 8;
+  uint64 acknowledged_total = 9;
+  uint64 last_sequence = 10;
+  string oldest_pending_age = 11;
+  bool durable = 12;
+  string storage_error = 13;
+}
+
+message UpstreamHealth {
+  bool enabled = 1;
+  bool running = 2;
+  string state = 3;
+  uint64 attempts_total = 4;
+  uint64 delivered_total = 5;
+  uint64 failures_total = 6;
+  uint64 consecutive_failures = 7;
+  string last_error = 8;
+  google.protobuf.Timestamp last_attempt_at = 9;
+  google.protobuf.Timestamp last_success_at = 10;
+  string next_backoff = 11;
+}
+
+message GetHealthResponse {
+  bool ready = 1;
+  string status = 2;
+  bool synthetic = 3;
+  google.protobuf.Timestamp time = 4;
+  QueueHealth queue = 5;
+  UpstreamHealth upstream = 6;
+  string terminal_error = 7;
+}

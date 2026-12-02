@@ -1,0 +1,5 @@
+sku,location,quantity,reorder_level
+"BOLT-M8","MAIN",40,10
+"BOLT-M8","SERVICE_VAN",8,4
+FILTER-A,MAIN,6,5
+RESIN-X,MAIN,2,0

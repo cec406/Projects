@@ -1,0 +1,6 @@
+<event version="2.0" uid="SYNTH-UNIT-01" type="a-f-G-U-C" time="2026-12-01T12:00:00Z" start="2026-12-01T12:00:00Z" stale="2026-12-01T12:05:00Z" how="m-g">
+  <point lat="37.774900" lon="-122.419400" hae="18.5" ce="10.0" le="10.0"/>
+  <detail>
+    <remarks>SYNTHETIC EDGE TEST EVENT</remarks>
+  </detail>
+</event>

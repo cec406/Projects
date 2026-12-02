@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Coordinate deployment readiness and operational handoff at disconnected field sites.">
+  <title>Release Board — Field deployment coordination</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to release workspace</a>
+  <header class="app-header">
+    <div class="brand" aria-label="Release Board">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div>
+        <p class="eyebrow">Field operations</p>
+        <h1>Release Board</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <label class="operator-field">
+        <span>Operator</span>
+        <input id="operator-name" name="operator" type="text" maxlength="100" autocomplete="name" placeholder="Your name">
+      </label>
+      <span id="connection-status" class="connection connecting" role="status">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connection-label">Connecting</span>
+      </span>
+      <button id="export-data" class="button button-quiet" type="button">Export JSON</button>
+      <button id="new-release" class="button button-primary" type="button">New release <span aria-hidden="true">+</span></button>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="demo-banner" hidden>
+    <div>
+      <strong>Browser demo</strong>
+      <span>Synthetic releases are saved only in this browser. No deployment API is contacted.</span>
+    </div>
+    <button id="reset-demo" class="button button-quiet" type="button">Reset demo</button>
+  </div>
+
+  <main id="main-content" class="main-content">
+    <section class="intro" aria-labelledby="workspace-title">
+      <div>
+        <p class="eyebrow">Deployment control / local shift</p>
+        <h2 id="workspace-title">Ready the handoff.<br><span>Prove the release.</span></h2>
+      </div>
+      <p class="intro-copy">A shared operational picture for sites where connectivity is limited and every deployment needs a clear owner, evidence trail, and way back.</p>
+    </section>
+
+    <section class="metrics" aria-label="Release summary">
+      <article class="metric-card">
+        <p>Total releases</p>
+        <strong id="metric-total">—</strong>
+        <span id="metric-sites">Across local sites</span>
+      </article>
+      <article class="metric-card metric-ready">
+        <p>Ready to deploy</p>
+        <strong id="metric-ready">—</strong>
+        <span>All evidence recorded</span>
+      </article>
+      <article class="metric-card">
+        <p>In preparation</p>
+        <strong id="metric-draft">—</strong>
+        <span id="metric-checks">Readiness in progress</span>
+      </article>
+      <article class="metric-card">
+        <p>Deployed</p>
+        <strong id="metric-deployed">—</strong>
+        <span>Active field versions</span>
+      </article>
+    </section>
+
+    <section class="workspace" aria-label="Release workspace">
+      <aside class="release-browser" aria-labelledby="releases-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Release register</p>
+            <h3 id="releases-heading">Field releases</h3>
+          </div>
+          <span id="result-count" class="count-badge">0</span>
+        </div>
+        <div class="filters">
+          <label class="search-field">
+            <span class="sr-only">Search releases</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="release-search" type="search" placeholder="Search name, site, owner…" autocomplete="off">
+          </label>
+          <div class="filter-row">
+            <label>
+              <span class="sr-only">Filter by status</span>
+              <select id="status-filter">
+                <option value="">All statuses</option>
+                <option value="draft">Preparing</option>
+                <option value="ready">Ready</option>
+                <option value="deployed">Deployed</option>
+                <option value="rolled-back">Rolled back</option>
+              </select>
+            </label>
+            <label>
+              <span class="sr-only">Filter by site</span>
+              <select id="site-filter"><option value="">All sites</option></select>
+            </label>
+          </div>
+        </div>
+        <div id="release-list" class="release-list" aria-live="polite" aria-busy="true"></div>
+      </aside>
+
+      <section id="release-detail" class="release-detail" aria-label="Selected release" aria-busy="true">
+        <div class="empty-detail">
+          <span class="empty-symbol" aria-hidden="true">↗</span>
+          <h3>Loading release register</h3>
+          <p>Connecting to the local operations board.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Release Board / Node 22+</span>
+    <span>Evidence before deployment. Always a way back.</span>
+  </footer>
+
+  <dialog id="release-dialog" aria-labelledby="dialog-title">
+    <form id="create-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">New field release</p>
+          <h2 id="dialog-title">Start a readiness record</h2>
+        </div>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <p class="dialog-copy">Create a draft, then attach evidence to each required check before handoff.</p>
+      <div class="form-grid">
+        <label class="field field-wide"><span>Release name</span><input name="name" required maxlength="100" autocomplete="off" placeholder="Relay firmware"></label>
+        <label class="field"><span>Site</span><input name="site" required maxlength="100" autocomplete="off" placeholder="North Ridge Relay"></label>
+        <label class="field"><span>Version</span><input name="version" required maxlength="50" autocomplete="off" placeholder="4.8.2"></label>
+        <label class="field field-wide"><span>Release owner</span><input name="owner" required maxlength="100" autocomplete="off" placeholder="Mara Ellis"></label>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancel-create" class="button button-quiet" type="button">Cancel</button>
+        <button class="button button-primary" type="submit">Create release</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <noscript><p class="noscript">Release Board needs JavaScript to coordinate readiness checks.</p></noscript>
+</body>
+</html>

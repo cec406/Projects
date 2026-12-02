@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local-first operations journal for field teams and resilient handoffs.">
+  <title>Field Journal · Local operations log</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#journal">Skip to journal</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Field Journal home">
+      <span class="brand-mark" aria-hidden="true">FJ</span>
+      <span><strong>Field Journal</strong><small>Local operations record</small></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="connection" id="connection"><span class="status-dot" aria-hidden="true"></span><span>Connecting</span></span>
+      <a class="button button-primary button-small" href="#composer">New entry <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+
+  <main id="journal">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Forward operating log / local node</p>
+        <h1 id="page-title">The record stays<br><em>with the team.</em></h1>
+      </div>
+      <p class="intro-copy">Capture the work, preserve the context, and hand off with confidence. Every note is held on this machine in an append-only, replayable journal.</p>
+    </section>
+
+    <section class="metrics" aria-label="Journal summary">
+      <article class="metric"><span class="metric-label">Total record</span><strong id="metric-total">—</strong><span class="metric-foot">Durable entries</span></article>
+      <article class="metric metric-accent"><span class="metric-label">Needs attention</span><strong id="metric-open">—</strong><span class="metric-foot">Open items</span></article>
+      <article class="metric"><span class="metric-label">Closed loop</span><strong id="metric-resolved">—</strong><span class="metric-foot">Resolved items</span></article>
+      <article class="metric metric-wide"><span class="metric-label">Last local event</span><strong class="metric-time" id="metric-last">—</strong><span class="metric-foot">Synced before acknowledgment</span></article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel log-panel" aria-labelledby="log-title">
+        <div class="panel-heading">
+          <div><p class="section-number">01 / Journal</p><h2 id="log-title">Operational entries</h2></div>
+          <button class="icon-button" id="refresh" type="button" aria-label="Refresh journal" title="Refresh journal">↻</button>
+        </div>
+        <form class="filters" id="filters" role="search">
+          <div class="search-field">
+            <label for="query">Search the record</label>
+            <input id="query" name="q" type="search" placeholder="Summary, site, author, detail…" autocomplete="off">
+          </div>
+          <div class="filter-row">
+            <div><label for="filter-status">Status</label><select id="filter-status" name="status"><option value="">All statuses</option><option value="open">Open</option><option value="resolved">Resolved</option></select></div>
+            <div><label for="filter-category">Category</label><select id="filter-category" name="category"><option value="">All categories</option><option value="note">Note</option><option value="issue">Issue</option><option value="maintenance">Maintenance</option><option value="handoff">Handoff</option></select></div>
+            <button class="button button-quiet" type="submit">Apply filters</button>
+          </div>
+        </form>
+        <div class="list-meta"><span id="result-count">Loading entries…</span><span>Newest first</span></div>
+        <div id="entry-list" class="entry-list" aria-live="polite" aria-busy="true"></div>
+        <button id="load-more" class="button button-load" type="button" hidden>Load more entries</button>
+      </section>
+
+      <aside class="right-column" aria-label="Entry tools">
+        <section class="panel detail-panel" aria-labelledby="detail-title">
+          <div class="panel-heading compact"><div><p class="section-number">02 / Inspect</p><h2 id="detail-title">Entry detail</h2></div><span id="detail-status" class="status-badge" hidden></span></div>
+          <div id="detail-empty" class="empty-detail"><span class="crosshair" aria-hidden="true">⌖</span><p>Select an entry to inspect its full operational context.</p></div>
+          <article id="detail-content" hidden>
+            <p class="detail-category" id="detail-category"></p>
+            <h3 id="detail-summary"></h3>
+            <p class="detail-text" id="detail-details"></p>
+            <dl class="detail-facts">
+              <div><dt>Site</dt><dd id="detail-site"></dd></div>
+              <div><dt>Author</dt><dd id="detail-author"></dd></div>
+              <div><dt>Observed</dt><dd id="detail-time"></dd></div>
+              <div><dt>Event ID</dt><dd id="detail-id" class="mono"></dd></div>
+              <div id="resolved-row" hidden><dt>Resolved</dt><dd id="detail-resolved"></dd></div>
+            </dl>
+            <button id="resolve-entry" class="button button-primary button-full" type="button">Mark resolved <span aria-hidden="true">✓</span></button>
+          </article>
+        </section>
+
+        <section class="panel composer-panel" id="composer" aria-labelledby="composer-title">
+          <div class="panel-heading compact"><div><p class="section-number">03 / Capture</p><h2 id="composer-title">New field entry</h2></div><span class="local-tag">LOCAL</span></div>
+          <p class="form-note">The event ID is retained until the server acknowledges the write, making a retry safe.</p>
+          <form id="entry-form">
+            <div class="field-pair">
+              <div><label for="entry-site">Site <span aria-hidden="true">*</span></label><input id="entry-site" name="site" required maxlength="120" placeholder="e.g. Ridge Relay 4"></div>
+              <div><label for="entry-author">Author <span aria-hidden="true">*</span></label><input id="entry-author" name="author" required maxlength="120" placeholder="Your name"></div>
+            </div>
+            <div class="field-pair">
+              <div><label for="entry-category">Category</label><select id="entry-category" name="category"><option value="note">Note</option><option value="issue">Issue</option><option value="maintenance">Maintenance</option><option value="handoff">Handoff</option></select></div>
+              <div><label for="entry-time">Observed at <span aria-hidden="true">*</span></label><input id="entry-time" name="timestamp" type="datetime-local" step="1" required></div>
+            </div>
+            <div><label for="entry-summary">Summary <span aria-hidden="true">*</span></label><input id="entry-summary" name="summary" required maxlength="240" placeholder="A concise operational headline"></div>
+            <div><label for="entry-details">Details</label><textarea id="entry-details" name="details" rows="5" maxlength="16384" placeholder="Conditions, actions, readings, and the next useful step…"></textarea></div>
+            <div><label for="entry-id">Client event ID <span aria-hidden="true">*</span></label><input id="entry-id" class="mono" name="client_event_id" required maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9._:\-]*" aria-describedby="id-help"><small id="id-help">Generated locally. Keep this value when retrying.</small></div>
+            <button id="save-entry" class="button button-primary button-full" type="submit">Append to journal <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <footer><span>FIELD JOURNAL / SINGLE-NODE EDITION</span><span>Local storage. No cloud or CDN required.</span></footer>
+</body>
+</html>

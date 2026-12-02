@@ -1,0 +1,29 @@
+Stock Reconcile
+Status: low_stock
+Mode: non-strict
+Summary:
+  Opening rows:       4
+  Locations:          4
+  Movement rows:      6
+  Applied movements:  5
+  Identical replays:  1
+  Errors:             0
+  Warnings:           3
+  Low-stock balances: 2
+Diagnostics:
+  [WARNING] identical_replay at movements:5
+      identical event ID replay ignored
+      event_id: evt-001
+      sku: BOLT-M8; location: MAIN
+  [WARNING] low_stock at inventory
+      on-hand quantity is at or below the reorder level
+      sku: BOLT-M8; location: SERVICE_VAN
+  [WARNING] low_stock at inventory
+      on-hand quantity is at or below the reorder level
+      sku: FILTER-A; location: MAIN
+Balances:
+  sku	location	quantity	reorder_level	status
+  BOLT-M8	MAIN	36	10	OK
+  BOLT-M8	SERVICE_VAN	3	4	LOW_STOCK
+  FILTER-A	MAIN	4	5	LOW_STOCK
+  RESIN-X	MAIN	5	0	OK

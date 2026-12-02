@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "status": "blocked",
+  "strict": true,
+  "summary": {
+    "opening_rows": 6,
+    "locations": 5,
+    "movement_rows": 13,
+    "applied_movements": 3,
+    "replayed_movements": 1,
+    "errors": 13,
+    "warnings": 1,
+    "low_stock": 0
+  },
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "duplicate_opening",
+      "message": "duplicate opening balance; the first valid row is retained",
+      "source": "opening",
+      "line": 7,
+      "event_id": "",
+      "sku": "DUP-A",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "negative_balance",
+      "message": "movement results in a negative on-hand balance of -3",
+      "source": "movements",
+      "line": 2,
+      "event_id": "evt-neg",
+      "sku": "WIDGET-A",
+      "location": "MAIN"
+    },
+    {
+      "severity": "warning",
+      "code": "identical_replay",
+      "message": "identical event ID replay ignored",
+      "source": "movements",
+      "line": 4,
+      "event_id": "evt-replay",
+      "sku": "WIDGET-A",
+      "location": "SECONDARY"
+    },
+    {
+      "severity": "error",
+      "code": "conflicting_duplicate",
+      "message": "event ID was already used for a different movement; this row is ignored",
+      "source": "movements",
+      "line": 5,
+      "event_id": "evt-replay",
+      "sku": "WIDGET-A",
+      "location": "SECONDARY"
+    },
+    {
+      "severity": "error",
+      "code": "unknown_sku",
+      "message": "movement references a SKU with no opening balance",
+      "source": "movements",
+      "line": 6,
+      "event_id": "evt-unknown",
+      "sku": "MISSING-SKU",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "unknown_location",
+      "message": "movement references a SKU at a location with no opening balance",
+      "source": "movements",
+      "line": 7,
+      "event_id": "evt-location",
+      "sku": "WIDGET-A",
+      "location": "OFFSITE"
+    },
+    {
+      "severity": "error",
+      "code": "quantity_overflow",
+      "message": "movement would exceed the signed 64-bit quantity limit; balance is unchanged",
+      "source": "movements",
+      "line": 8,
+      "event_id": "evt-overflow",
+      "sku": "OVERFLOW-X",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "negative_balance",
+      "message": "movement results in a negative on-hand balance of -9223372036854775808",
+      "source": "movements",
+      "line": 9,
+      "event_id": "evt-min",
+      "sku": "UNDERFLOW-X",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "quantity_underflow",
+      "message": "movement would exceed the signed 64-bit quantity limit; balance is unchanged",
+      "source": "movements",
+      "line": 10,
+      "event_id": "evt-underflow",
+      "sku": "UNDERFLOW-X",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "zero_movement",
+      "message": "movement quantity cannot be zero",
+      "source": "movements",
+      "line": 11,
+      "event_id": "evt-zero",
+      "sku": "WIDGET-A",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "invalid_timestamp",
+      "message": "timestamp must be ISO 8601: YYYY-MM-DDTHH:MM:SS with optional fraction and Z or numeric offset",
+      "source": "movements",
+      "line": 12,
+      "event_id": "evt-time",
+      "sku": "WIDGET-A",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "malformed_row",
+      "message": "movement row has the wrong number of fields",
+      "source": "movements",
+      "line": 13,
+      "event_id": "",
+      "sku": "",
+      "location": ""
+    },
+    {
+      "severity": "error",
+      "code": "invalid_event_id",
+      "message": "event ID must be 1-128 ASCII letters, digits, '.', '_' or '-' and start alphanumeric",
+      "source": "movements",
+      "line": 14,
+      "event_id": "",
+      "sku": "WIDGET-A",
+      "location": "MAIN"
+    },
+    {
+      "severity": "error",
+      "code": "required_field",
+      "message": "event_id, sku, location and quantity are required",
+      "source": "movements",
+      "line": 14,
+      "event_id": "",
+      "sku": "WIDGET-A",
+      "location": "MAIN"
+    }
+  ],
+  "balances": []
+}

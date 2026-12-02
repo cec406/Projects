@@ -1,0 +1,17 @@
+{
+  "method": "Real loopback TCP, UDP, REST and gRPC integration test; no mock upstream involved.",
+  "command": [
+    "/tmp/opencode/toolchains/go123/go/bin/go",
+    "test",
+    "./internal/app",
+    "-run",
+    "^TestLoopback$",
+    "-count=1",
+    "-json"
+  ],
+  "go_version": "go version go1.23.12 linux/amd64",
+  "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "started_utc": "2026-12-02T00:41:53.522777+00:00",
+  "output": "=== RUN   TestLoopback\n--- PASS: TestLoopback (0.02s)\nPASS\nok  \tgithub.com/cec406/Projects/cot-edge-gateway/internal/app\t0.025s\n",
+  "result": "pass"
+}

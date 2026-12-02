@@ -1,0 +1,5 @@
+/build/
+/.build/
+*.o
+stock-reconcile
+stock_reconcile_tests

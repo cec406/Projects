@@ -12,7 +12,7 @@ This guide connects the portfolio to the work an engineer does before, during, a
 | 9–12 min | [MAVLink Telemetry Replay](mavlink-replay/) | Synthetic binary telemetry, incremental stream framing, corruption diagnostics, supported-message boundaries, and replay tests. This is not a flight controller or a hardware validation. |
 | 12–15 min | [Release Board browser demo](https://grizzlyse.com/release-board/?demo=1) and [Node source](release-board/) | Record evidence against a draft release, inspect a readiness gate, and review the API, local persistence, stale-write handling, and test coverage. The demo uses fictional browser-local records. |
 
-For implementation and handoff depth, compare the Python [blocked and passing readiness reports](edge-readiness/) and the synthetic [GrizzWorks migration rehearsal](grizzworks-migration/). For additional language samples, inspect the Go [Field Journal](field-journal/) and C++ [Stock Reconcile](stock-reconcile/).
+For incident recovery, see the [Superlab maintenance incident](superlab/docs/incident-kured-drain.md). For another disconnected telemetry design, inspect the synthetic Python [Field Relay](field-relay/) and its outage/replay rehearsal. For implementation and handoff depth, compare the Python [blocked and passing readiness reports](edge-readiness/) and the synthetic [GrizzWorks migration rehearsal](grizzworks-migration/). For additional language samples, inspect the Go [Field Journal](field-journal/) and C++ [Stock Reconcile](stock-reconcile/).
 
 ## Field engineering questions these samples explore
 

@@ -1,0 +1,66 @@
+Stock Reconcile
+Status: blocked
+Mode: strict (all-or-nothing balances)
+Summary:
+  Opening rows:       6
+  Locations:          5
+  Movement rows:      13
+  Applied movements:  3
+  Identical replays:  1
+  Errors:             13
+  Warnings:           1
+  Low-stock balances: 0
+Diagnostics:
+  [ERROR] duplicate_opening at opening:7
+      duplicate opening balance; the first valid row is retained
+      sku: DUP-A; location: MAIN
+  [ERROR] negative_balance at movements:2
+      movement results in a negative on-hand balance of -3
+      event_id: evt-neg
+      sku: WIDGET-A; location: MAIN
+  [WARNING] identical_replay at movements:4
+      identical event ID replay ignored
+      event_id: evt-replay
+      sku: WIDGET-A; location: SECONDARY
+  [ERROR] conflicting_duplicate at movements:5
+      event ID was already used for a different movement; this row is ignored
+      event_id: evt-replay
+      sku: WIDGET-A; location: SECONDARY
+  [ERROR] unknown_sku at movements:6
+      movement references a SKU with no opening balance
+      event_id: evt-unknown
+      sku: MISSING-SKU; location: MAIN
+  [ERROR] unknown_location at movements:7
+      movement references a SKU at a location with no opening balance
+      event_id: evt-location
+      sku: WIDGET-A; location: OFFSITE
+  [ERROR] quantity_overflow at movements:8
+      movement would exceed the signed 64-bit quantity limit; balance is unchanged
+      event_id: evt-overflow
+      sku: OVERFLOW-X; location: MAIN
+  [ERROR] negative_balance at movements:9
+      movement results in a negative on-hand balance of -9223372036854775808
+      event_id: evt-min
+      sku: UNDERFLOW-X; location: MAIN
+  [ERROR] quantity_underflow at movements:10
+      movement would exceed the signed 64-bit quantity limit; balance is unchanged
+      event_id: evt-underflow
+      sku: UNDERFLOW-X; location: MAIN
+  [ERROR] zero_movement at movements:11
+      movement quantity cannot be zero
+      event_id: evt-zero
+      sku: WIDGET-A; location: MAIN
+  [ERROR] invalid_timestamp at movements:12
+      timestamp must be ISO 8601: YYYY-MM-DDTHH:MM:SS with optional fraction and Z or numeric offset
+      event_id: evt-time
+      sku: WIDGET-A; location: MAIN
+  [ERROR] malformed_row at movements:13
+      movement row has the wrong number of fields
+  [ERROR] invalid_event_id at movements:14
+      event ID must be 1-128 ASCII letters, digits, '.', '_' or '-' and start alphanumeric
+      sku: WIDGET-A; location: MAIN
+  [ERROR] required_field at movements:14
+      event_id, sku, location and quantity are required
+      sku: WIDGET-A; location: MAIN
+Balances:
+  suppressed because strict mode encountered errors

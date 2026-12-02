@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "low_stock",
+  "strict": false,
+  "summary": {
+    "opening_rows": 4,
+    "locations": 4,
+    "movement_rows": 6,
+    "applied_movements": 5,
+    "replayed_movements": 1,
+    "errors": 0,
+    "warnings": 3,
+    "low_stock": 2
+  },
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "identical_replay",
+      "message": "identical event ID replay ignored",
+      "source": "movements",
+      "line": 5,
+      "event_id": "evt-001",
+      "sku": "BOLT-M8",
+      "location": "MAIN"
+    },
+    {
+      "severity": "warning",
+      "code": "low_stock",
+      "message": "on-hand quantity is at or below the reorder level",
+      "source": "inventory",
+      "line": null,
+      "event_id": "",
+      "sku": "BOLT-M8",
+      "location": "SERVICE_VAN"
+    },
+    {
+      "severity": "warning",
+      "code": "low_stock",
+      "message": "on-hand quantity is at or below the reorder level",
+      "source": "inventory",
+      "line": null,
+      "event_id": "",
+      "sku": "FILTER-A",
+      "location": "MAIN"
+    }
+  ],
+  "balances": [
+    {
+      "sku": "BOLT-M8",
+      "location": "MAIN",
+      "quantity": 36,
+      "reorder_level": 10,
+      "low_stock": false
+    },
+    {
+      "sku": "BOLT-M8",
+      "location": "SERVICE_VAN",
+      "quantity": 3,
+      "reorder_level": 4,
+      "low_stock": true
+    },
+    {
+      "sku": "FILTER-A",
+      "location": "MAIN",
+      "quantity": 4,
+      "reorder_level": 5,
+      "low_stock": true
+    },
+    {
+      "sku": "RESIN-X",
+      "location": "MAIN",
+      "quantity": 5,
+      "reorder_level": 0,
+      "low_stock": false
+    }
+  ]
+}

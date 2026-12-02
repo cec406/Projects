@@ -1,0 +1,14 @@
+# Runtime state and local build products
+/data/
+*.log
+/cot-gateway
+/cot-edge-gateway
+/bin/
+/dist/
+
+# Editor and OS files
+.DS_Store
+*.swp
+
+# Temporary local reports (checked-in reports/*.json are intentional)
+/reports/*.tmp

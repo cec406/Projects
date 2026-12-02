@@ -1,0 +1,20 @@
+{
+  "method": "In-process CoT XML parsing and normalization microbenchmark; excludes network and disk.",
+  "command": [
+    "/tmp/opencode/toolchains/go123/go/bin/go",
+    "test",
+    "./internal/cot",
+    "-run",
+    "^$",
+    "-bench",
+    "BenchmarkParse",
+    "-benchmem",
+    "-count=1",
+    "-json"
+  ],
+  "go_version": "go version go1.23.12 linux/amd64",
+  "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "started_utc": "2026-12-02T00:41:53.938168+00:00",
+  "output": "goos: linux\ngoarch: amd64\npkg: github.com/cec406/Projects/cot-edge-gateway/internal/cot\ncpu: AMD Ryzen 9 5950X 16-Core Processor            \n=== RUN   BenchmarkParse\nBenchmarkParse\nBenchmarkParse-32    \t  180333\t      6278 ns/op\t    3413 B/op\t      65 allocs/op\nPASS\nok  \tgithub.com/cec406/Projects/cot-edge-gateway/internal/cot\t1.204s\n",
+  "result": "pass"
+}

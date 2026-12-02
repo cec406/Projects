@@ -1,0 +1,17 @@
+{
+  "name": "release-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deployment readiness and handoff coordination for disconnected field sites.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "license": "UNLICENSED"
+}

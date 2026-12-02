@@ -1,0 +1,22 @@
+name: Stock Reconcile C++ checks
+
+on:
+  push:
+    paths: ['stock-reconcile/**', '.github/workflows/stock-reconcile.yml']
+  pull_request:
+    paths: ['stock-reconcile/**', '.github/workflows/stock-reconcile.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: stock-reconcile
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,11 @@
+# Local builds and direct-compile outputs
+/build*/
+/mavlink-replay
+/replay-tests
+/replay-benchmark
+*.o
+*.a
+
+# Editor/OS files
+.DS_Store
+*.swp

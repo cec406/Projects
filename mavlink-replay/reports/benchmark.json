@@ -1,0 +1,17 @@
+{
+  "description": "One local parser-only synthetic HEARTBEAT throughput run; not a hardware or operational performance claim",
+  "date": "2026-12-01",
+  "environment": {
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+    "os": "Linux x86_64 7.3.4-200.fc44.x86_64",
+    "compiler": "zig c++ 0.15.2",
+    "flags": "-std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror (CMake Release)"
+  },
+  "method": "One million identical 21-byte synthetic HEARTBEAT frames preallocated in memory; 4096-byte parser feeds; count decoded Message events; steady_clock wall time; excludes generation, report aggregation and formatting; single run, no warmup or CPU pinning",
+  "frames": 1000000,
+  "bytes": 21000000,
+  "chunk_bytes": 4096,
+  "elapsed_seconds": 0.0490114,
+  "frames_per_second": 20403425,
+  "mib_per_second": 408.623
+}

@@ -1,0 +1,5 @@
+data/
+.test-tmp/
+*.log
+*.tmp
+.DS_Store
